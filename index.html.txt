@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bright CRM</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+
+<h2>Add Lead</h2>
+
+<input type="text" id="name" placeholder="Name"><br><br>
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="text" id="business" placeholder="Business Type"><br><br>
+<button onclick="addLead()">Submit</button>
+
+<script>
+  const supabaseUrl = "https://adwwcuobhwxrwtjmxqfv.supabase.co";
+  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFkd3djdW9iaHd4cnd0am14cWZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyMDc2OTEsImV4cCI6MjA4Nzc4MzY5MX0.xVQYUsENlIbcbJeA8LUxUR2F1D2Sx57OOHtDj6QN8mg";
+
+  const client = supabase.createClient(supabaseUrl, supabaseKey);
+
+  async function addLead() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const business = document.getElementById("business").value;
+
+    const { data, error } = await client
+      .from('leads')
+      .insert([{ name, email, business_type: business }]);
+
+    if (error) {
+      alert("Error: " + error.message);
+    } else {
+      alert("Lead Added Successfully 🚀");
+    }
+  }
+</script>
+
+</body>
+</html>
